@@ -10,7 +10,7 @@
  */
 import type { ImageMetadata } from 'astro';
 
-export type MemberTier = 'leadership' | 'council' | 'ranks';
+export type MemberTier = 'leadership' | 'officers' | 'ranks';
 
 export interface Member {
   /** Name shown on the card. Defaults to the Roblox username. */
@@ -30,12 +30,12 @@ export interface Member {
 export const tiers: Record<MemberTier, { label: string; description: string; variant: 'feature' | 'default' | 'compact' }> = {
   leadership: {
     label: 'Leadership',
-    description: 'The Boss and Underbosses lead the family, set the direction and give the orders in war.',
+    description: 'The Boss, Underbosses and Advisors lead the family. Advisors are second in command, coordinating and overseeing the house.',
     variant: 'feature',
   },
-  council: {
-    label: 'Advisors',
-    description: 'Advisors are second in command, coordinating and overseeing the family. Capos are our recruiters and coordinators.',
+  officers: {
+    label: 'Officers',
+    description: 'Capos are our officers, recruiting and coordinating the family.',
     variant: 'default',
   },
   ranks: {
@@ -60,11 +60,11 @@ export const members: Member[] = [
   player('Saetsuna', 'Boss', 'leadership', { title: 'Founder' }),
   player('zedvais', 'Underboss', 'leadership'),
   player('Zellacutipie', 'Underboss', 'leadership'),
-  player('fashfash1219', 'Advisor', 'council'),
-  player('mavyants', 'Advisor', 'council'),
-  player('R0zentinee', 'Capo', 'council'),
-  player('misqoGT', 'Capo', 'council'),
-  player('Tasty00904', 'Capo', 'council'),
+  player('fashfash1219', 'Advisor', 'leadership'),
+  player('mavyants', 'Advisor', 'leadership'),
+  player('R0zentinee', 'Capo', 'officers'),
+  player('misqoGT', 'Capo', 'officers'),
+  player('Tasty00904', 'Capo', 'officers'),
   // Soldiers
   player('Jar_Ring', 'Soldier', 'ranks'),
   player('WeWazKings', 'Soldier', 'ranks'),
@@ -111,7 +111,7 @@ export const members: Member[] = [
   player('XxCrazyGamer2xxx', 'Associate', 'ranks'),
 ];
 
-export const tierOrder: MemberTier[] = ['leadership', 'council', 'ranks'];
+export const tierOrder: MemberTier[] = ['leadership', 'officers', 'ranks'];
 /** In-game ranks from highest to lowest. Unknown roles sort last. */
 export const rankOrder = ['Boss', 'Underboss', 'Advisor', 'Capo', 'Soldier', 'Associate'] as const;
 export const rankIndex = (role: string): number => {

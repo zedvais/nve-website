@@ -5,8 +5,8 @@ import { stats } from '@/data/stats';
 const tierForRole: Record<string, string> = {
   Boss: 'leadership',
   Underboss: 'leadership',
-  Advisor: 'council',
-  Capo: 'council',
+  Advisor: 'leadership',
+  Capo: 'officers',
   Soldier: 'ranks',
   Associate: 'ranks',
 };
