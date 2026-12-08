@@ -16,20 +16,20 @@ export interface Perk {
 
 export const stats = {
   /** Date of this snapshot (ISO), shown as "Stats as of …". */
-  asOf: '2026-11-27',
+  asOf: '2026-12-08',
   founded: '2026-09-29',
-  level: 91,
-  members: { current: 44, max: 52 },
-  respect: 2873,
-  perkLevels: { current: 280, max: 400 },
-  xp: { current: 962_490, next: 5_888_829 },
-  territories: 15,
+  level: 116,
+  members: { current: 50, max: 53 },
+  respect: 3498,
+  perkLevels: { current: 292, max: 400 },
+  xp: { current: 4_188_668, next: 8_373_036 },
+  territories: 8,
   /** Family war record. */
   wars: { won: 12, lost: 0 },
   rankings: [
-    { label: 'Respect', rank: 58 },
-    { label: 'Territories', rank: 3 },
-    { label: 'Family level', rank: 71 },
+    { label: 'Respect', rank: 43 },
+    { label: 'Territories', rank: 24 },
+    { label: 'Family level', rank: 53 },
   ],
 };
 
@@ -41,18 +41,18 @@ export const perkTiers: Record<PerkTier, { label: string; color: string }> = {
 
 export const perks: Perk[] = [
   { name: 'Job Cut', effect: '+20% job cash', tier: 'economy' },
-  { name: 'Landlord', effect: '+20% property income', tier: 'economy' },
-  { name: 'Smugglers', effect: '+19% operation payout', tier: 'economy' },
-  { name: 'Enforcers', effect: '+20% attack power', tier: 'core' },
-  { name: 'Guardians', effect: '+19% defense power', tier: 'core' },
-  { name: 'Hustlers', effect: '+14% job experience', tier: 'core' },
-  { name: 'Medics', effect: '+16% health regen', tier: 'core' },
-  { name: 'Runners', effect: '+8% stamina regen', tier: 'core' },
-  { name: 'Bagmen', effect: '+16% cash stolen', tier: 'core' },
+  { name: 'Landlord', effect: '+21% property income', tier: 'economy' },
+  { name: 'Smugglers', effect: '+20% operation payout', tier: 'economy' },
+  { name: 'Enforcers', effect: '+21% attack power', tier: 'core' },
+  { name: 'Guardians', effect: '+20% defense power', tier: 'core' },
+  { name: 'Hustlers', effect: '+16% job experience', tier: 'core' },
+  { name: 'Medics', effect: '+17% health regen', tier: 'core' },
+  { name: 'Runners', effect: '+8.5% stamina regen', tier: 'core' },
+  { name: 'Bagmen', effect: '+17% cash stolen', tier: 'core' },
   { name: 'Insurance', effect: '+17% less cash lost', tier: 'core' },
-  { name: 'Veterans', effect: '+16% fight experience', tier: 'core' },
-  { name: 'Demolition', effect: '+16% siege damage', tier: 'core' },
-  { name: 'Boss Hunters', effect: '+16% boss damage', tier: 'core' },
+  { name: 'Veterans', effect: '+17% fight experience', tier: 'core' },
+  { name: 'Demolition', effect: '+17% siege damage', tier: 'core' },
+  { name: 'Boss Hunters', effect: '+17% boss damage', tier: 'core' },
   { name: 'Hitters', effect: '+20% attack power', tier: 'elite' },
   { name: 'Bodyguards', effect: '+20% defense power', tier: 'elite' },
   { name: 'Fences', effect: '+15% job drop chance', tier: 'elite' },
@@ -67,7 +67,7 @@ export const foundedLabel = formatDate(stats.founded, { month: 'long', day: 'num
 export const foundedShort = formatDate(stats.founded, { month: 'short', year: 'numeric' });
 export { formatNumber };
 
-/** "Lv. 91 · 44/52 members · 2,873 respect · #58 in respect · …", used for link previews. */
+/** "Lv. 116 · 50/53 members · 3,498 respect · #43 in respect · …", used for link previews. */
 export const statsSummary = [
   `Lv. ${stats.level}`,
   `${stats.members.current}/${stats.members.max} members`,

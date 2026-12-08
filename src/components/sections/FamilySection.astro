@@ -20,13 +20,13 @@ const profileFor = (roblox?: string) => (roblox ? profiles.get(roblox.toLowerCas
 
 const icons: Record<MemberTier, typeof Crown> = {
   leadership: Crown,
-  council: Briefcase,
+  officers: Briefcase,
   ranks: Users,
 };
 const grids = {
   // The first leadership card (the Boss) spans the full row.
   feature: 'lg:grid-cols-2 lg:[&>li:first-child]:col-span-2',
-  default: 'sm:grid-cols-2 xl:grid-cols-4',
+  default: 'sm:grid-cols-2 xl:grid-cols-3',
   // Soldiers and Associates read as ruled ledger lines.
   compact: 'sm:grid-cols-2 xl:grid-cols-3 !gap-x-10 !gap-y-0',
 };
@@ -36,8 +36,7 @@ const entryOffset = Object.fromEntries(
 ) as Record<MemberTier, number>;
 /** Cards shown per group before the "Show all" button. */
 const LIMIT = 8;
-const groups = tierOrder.map((tier) => ({ tier, icon: icons[tier], variant: tiers[tier].variant, // Advisors mirror Leadership: the Advisor gets the full-row feature card, Capos sit below.
-  grid: tier === 'council' ? 'sm:grid-cols-2 xl:grid-cols-4 [&>li:first-child]:col-span-full' : grids[tiers[tier].variant] }));
+const groups = tierOrder.map((tier) => ({ tier, icon: icons[tier], variant: tiers[tier].variant, grid: grids[tiers[tier].variant] }));
 ---
 
 <section id="family" aria-labelledby="family-heading" class="relative py-24 sm:py-32 lg:py-40">
@@ -111,22 +110,9 @@ const groups = tierOrder.map((tier) => ({ tier, icon: icons[tier], variant: tier
                 <div id={`roster-${tier}`} class="collapsible lg:col-span-9" data-open="true">
                   <div class="collapsible-inner">
                     <ul class:list={['grid gap-3 p-px', grid]}>
-                      {tier === 'council' && !list.some((m) => m.role === 'Advisor') && (
-                        <li class="col-span-full" data-placeholder-card>
-                          <div class="flex items-center gap-5 border border-dashed border-line p-5 sm:p-6">
-                            <span class="grid size-12 shrink-0 place-items-center border border-line text-accent-soft">
-                              <UserPlus size={20} stroke-width={1.5} aria-hidden="true" />
-                            </span>
-                            <span>
-                              <span class="eyebrow block !text-[0.65rem]">Advisor</span>
-                              <span class="mt-1 block text-sm text-muted">Seat open, to be appointed.</span>
-                            </span>
-                          </div>
-                        </li>
-                      )}
                       {list.map((member, i) => (
                         <li data-member data-name={[member.name, member.roblox, member.role].filter(Boolean).join(' ').toLowerCase()} data-extra={i >= LIMIT ? '' : undefined}>
-                          <MemberCard member={member} profile={profileFor(member.roblox)} entry={entryOffset[tier] + i + 1} variant={tier === 'council' && member.role === 'Advisor' ? 'feature' : variant} />
+                          <MemberCard member={member} profile={profileFor(member.roblox)} entry={entryOffset[tier] + i + 1} variant={variant} />
                         </li>
                       ))}
                       {list.length > LIMIT ? (

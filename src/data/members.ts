@@ -10,7 +10,7 @@
  */
 import type { ImageMetadata } from 'astro';
 
-export type MemberTier = 'leadership' | 'council' | 'ranks';
+export type MemberTier = 'leadership' | 'officers' | 'ranks';
 
 export interface Member {
   /** Name shown on the card. Defaults to the Roblox username. */
@@ -30,12 +30,12 @@ export interface Member {
 export const tiers: Record<MemberTier, { label: string; description: string; variant: 'feature' | 'default' | 'compact' }> = {
   leadership: {
     label: 'Leadership',
-    description: 'The Boss and Underbosses lead the family, set the direction and give the orders in war.',
+    description: 'The Boss, Underbosses and Advisors lead the family. Advisors are second in command, coordinating and overseeing the house.',
     variant: 'feature',
   },
-  council: {
-    label: 'Advisors',
-    description: 'Advisors are second in command, coordinating and overseeing the family. Capos are our recruiters and coordinators.',
+  officers: {
+    label: 'Officers',
+    description: 'Capos are our officers, recruiting and coordinating the family.',
     variant: 'default',
   },
   ranks: {
@@ -55,56 +55,63 @@ const player = (roblox: string, role: string, tier: MemberTier, extra: Partial<M
 });
 
 export const members: Member[] = [
-  // Within each group, members are shown by rank, then in the order listed here.
+  // Within each group, members are shown by rank, then in the order listed here,
+  // which follows the in-game member list (highest attack first).
   player('Saetsuna', 'Boss', 'leadership', { title: 'Founder' }),
-  player('Zedvais', 'Underboss', 'leadership'),
+  player('zedvais', 'Underboss', 'leadership'),
   player('Zellacutipie', 'Underboss', 'leadership'),
-  player('Sophmadman', 'Capo', 'council'),
-  // Soldiers (highest respect first, as in-game)
-  player('LALERCK', 'Soldier', 'ranks'),
-  player('pinty8', 'Soldier', 'ranks'),
-  player('Konakorner666', 'Soldier', 'ranks'),
-  player('Sitdogeeee', 'Soldier', 'ranks'),
-  player('Wood2Karam', 'Soldier', 'ranks'),
-  player('R0zentinee', 'Soldier', 'ranks'),
-  player('MooS4yt0', 'Soldier', 'ranks'),
+  player('fashfash1219', 'Advisor', 'leadership'),
+  player('mavyants', 'Advisor', 'leadership'),
+  player('R0zentinee', 'Capo', 'officers'),
+  player('misqoGT', 'Capo', 'officers'),
+  player('Tasty00904', 'Capo', 'officers'),
+  // Soldiers
   player('Jar_Ring', 'Soldier', 'ranks'),
-  player('Kymisuu', 'Soldier', 'ranks'),
-  player('naraninani', 'Soldier', 'ranks'),
   player('WeWazKings', 'Soldier', 'ranks'),
-  player('Tasty00904', 'Soldier', 'ranks'),
-  player('naw_kay', 'Soldier', 'ranks'),
-  player('thebossman19624', 'Soldier', 'ranks'),
+  player('pinty8', 'Soldier', 'ranks'),
+  player('sophmadman', 'Soldier', 'ranks'),
+  player('MooS4yt0', 'Soldier', 'ranks'),
+  player('ed3p67ed', 'Soldier', 'ranks'),
+  player('sitdogeeee', 'Soldier', 'ranks'),
+  player('JoMaxwell8', 'Soldier', 'ranks'),
+  player('3MZLY', 'Soldier', 'ranks'),
+  player('chil_gamerhat', 'Soldier', 'ranks'),
+  player('NRG_Drizz', 'Soldier', 'ranks'),
+  player('nyxndmatch', 'Soldier', 'ranks'),
+  player('lil_spookys26', 'Soldier', 'ranks'),
+  player('LALERCK', 'Soldier', 'ranks'),
   player('Kaelthren', 'Soldier', 'ranks'),
-  player('misqoGT', 'Soldier', 'ranks'),
+  player('FebGirl0217', 'Soldier', 'ranks'),
   player('WillieJr0101', 'Soldier', 'ranks'),
+  player('legatta', 'Soldier', 'ranks'),
+  player('TheAngelsFallin', 'Soldier', 'ranks'),
   player('zelliscute9', 'Soldier', 'ranks'),
+  player('Konakorner666', 'Soldier', 'ranks'),
+  player('Kymisuu', 'Soldier', 'ranks'),
+  player('Wood2Karam', 'Soldier', 'ranks'),
+  player('XxCb_1963xX', 'Soldier', 'ranks'),
+  player('AmeriChan0', 'Soldier', 'ranks'),
   // Associates
-  player('Hughlaithzayd1', 'Associate', 'ranks'),
-  player('bluetony2431', 'Associate', 'ranks'),
-  player('EV73000', 'Associate', 'ranks'),
-  player('JoaquinW1337', 'Associate', 'ranks'),
+  player('OzzyDiplo', 'Associate', 'ranks'),
   player('TrusiMoti', 'Associate', 'ranks'),
-  player('Xcoc_o', 'Associate', 'ranks'),
-  player('iamesoeur', 'Associate', 'ranks'),
-  player('tigerqueen200', 'Associate', 'ranks'),
-  player('vfep', 'Associate', 'ranks'),
-  player('star_kurokawa', 'Associate', 'ranks'),
-  player('BurguesaMikaza', 'Associate', 'ranks'),
-  player('Emanwilqt', 'Associate', 'ranks'),
-  player('quincypuppycute', 'Associate', 'ranks'),
-  player('valuen1212345', 'Associate', 'ranks'),
-  player('hyhu56_67', 'Associate', 'ranks'),
-  player('CaponeStayTrap', 'Associate', 'ranks'),
-  player('Arrow_mmm', 'Associate', 'ranks'),
-  player('CesarAcopa', 'Associate', 'ranks'),
+  player('JoaquinW1337', 'Associate', 'ranks'),
+  player('bluetony2431', 'Associate', 'ranks'),
   player('Baby_LisaBaby', 'Associate', 'ranks'),
+  player('naraninani', 'Associate', 'ranks'),
+  player('valuen1212345', 'Associate', 'ranks'),
+  player('Emanwilqt', 'Associate', 'ranks'),
+  player('Silvern112233', 'Associate', 'ranks'),
+  player('Maxexking', 'Associate', 'ranks'),
+  player('Arrow_mmm', 'Associate', 'ranks'),
+  player('thebossman19624', 'Associate', 'ranks'),
+  player('tigerqueen200', 'Associate', 'ranks'),
+  player('quincypuppycute', 'Associate', 'ranks'),
   player('RanchBoiz', 'Associate', 'ranks'),
-  player('chil_gamerhat', 'Associate', 'ranks'),
+  player('CaponeStayTrap', 'Associate', 'ranks'),
   player('XxCrazyGamer2xxx', 'Associate', 'ranks'),
 ];
 
-export const tierOrder: MemberTier[] = ['leadership', 'council', 'ranks'];
+export const tierOrder: MemberTier[] = ['leadership', 'officers', 'ranks'];
 /** In-game ranks from highest to lowest. Unknown roles sort last. */
 export const rankOrder = ['Boss', 'Underboss', 'Advisor', 'Capo', 'Soldier', 'Associate'] as const;
 export const rankIndex = (role: string): number => {
