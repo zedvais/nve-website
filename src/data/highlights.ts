@@ -41,7 +41,7 @@ export const highlights: Highlight[] = [
     title: `Level ${stats.level} reached`,
     description: `From founding to family level ${stats.level} in about ${weeksSinceFounding} weeks.`,
     icon: 'progression',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     metric: { value: `Lv. ${stats.level}`, label: 'Family level' },
   },
   {
@@ -49,7 +49,7 @@ export const highlights: Highlight[] = [
     title: `${stats.perkLevels.current} perk levels`,
     description: 'Sixteen family perks active across economy, core and elite, funded by member donations.',
     icon: 'vault',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     metric: { value: `${stats.perkLevels.current} / ${stats.perkLevels.max}`, label: 'Perk levels' },
   },
   {
@@ -57,7 +57,7 @@ export const highlights: Highlight[] = [
     title: `${stats.territories} territories held`,
     description: `Ranked #${territoryRank} in territories.`,
     icon: 'territory',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     metric: { value: `#${territoryRank}`, label: 'In territories' },
   },
   {
@@ -65,7 +65,7 @@ export const highlights: Highlight[] = [
     title: 'Top 100 in respect',
     description: `Ranked #${respectRank} in respect with ${formatNumber(stats.respect)} respect earned.`,
     icon: 'respect',
-    date: 'Nov 2026',
+    date: 'Dec 2026',
     metric: { value: `#${respectRank}`, label: 'In respect' },
   },
   {
